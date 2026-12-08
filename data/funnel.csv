@@ -1,0 +1,7 @@
+step,step_name,sessions,pct_of_previous_step,pct_of_sessions,sessions_lost
+1,Session,360129,,100.0,
+2,View item,77020,21.4,21.39,283109
+3,Add to cart,15188,19.7,4.22,61832
+4,Begin checkout,11106,73.1,3.08,4082
+5,Add payment info,6815,61.4,1.89,4291
+6,Purchase,4848,71.1,1.35,1967
