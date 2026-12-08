@@ -2,7 +2,7 @@
 
 **SQL · BigQuery · GA4 · Funnel analysis**
 
-> **Result:** _[fill in after running: e.g. "X % of sessions that start checkout do not buy. Recovering 10 % of them is worth $Y in the period (+Z % revenue)."]_
+> **Result:** the store loses most buyers on the product page, not at checkout: only 20 % of sessions that view a product add it to the cart (61,832 sessions lost, ten times more than the whole checkout loses). Even so, recovering just 10 % of abandoned checkouts is worth **$46,772 in three months (+12.9 % revenue)**.
 
 ## Business question
 
@@ -29,19 +29,27 @@ I want to answer three questions for the e-commerce manager:
 
 ## Results
 
-_[fill in: the funnel chart and one sentence per finding]_
-
 ![Funnel](images/funnel.png)
+
+Of 360,129 sessions, 1.35 % end in a purchase (4,848 orders, $362,165, average order $74.70).
 
 | Finding | Evidence |
 | --- | --- |
-| _Biggest drop at step …_ | _… % of sessions lost_ |
-| _Device / channel that converts worst_ | _… % vs … % average_ |
-| _Value of recovering 10 % of abandoned checkouts_ | _$… (+… % revenue)_ |
+| The biggest leak is from product page to cart | 19.7 % of product views become an add-to-cart: 61,832 sessions lost at this step, against 6,258 lost across the whole checkout |
+| Inside checkout, the payment step is the weakest | 61.4 % of sessions that begin checkout add payment info, the lowest of the three checkout steps |
+| Device is not the problem | Conversion is 1.32 % on desktop, 1.39 % on mobile and 1.30 % on tablet; every step is within 2 points |
+| Paid search converts worst | `cpc` converts at 0.98 %, 27 % below the 1.35 % average, with the lowest add-to-cart rate (3.62 %) |
+| Checkout recovery has a clear price tag | 6,261 abandoned checkouts × 10 % recovered × $74.70 = **$46,772 (+12.9 % revenue)** in the period |
+
+Data: [`funnel.csv`](data/funnel.csv) · [`funnel_by_segment.csv`](data/funnel_by_segment.csv) · [`revenue_opportunity.csv`](data/revenue_opportunity.csv)
 
 ## Recommendation
 
-_[fill in: 2-3 actions ranked by value, e.g. which step to test first and on which device]_
+1. **Fix the payment step first (fast, measurable).** It is the weakest checkout step and every recovered session is one step from buying. Test fewer form fields, more payment methods and an abandoned-checkout email. Target: recover 10 % of abandoned checkouts, worth $46,772 per quarter.
+2. **Then test the product page.** It loses the most sessions. Showing shipping cost, delivery date and stock on the page are cheap A/B tests. Lifting add-to-cart from 19.7 % to 21.7 % would add about 1,540 carts; at the current cart-to-purchase rate (31.9 %) that is about 490 orders, or $36,700.
+3. **Review paid search before raising its budget.** It converts 27 % below average. Check that ads land on the product they promise.
+
+A mobile-specific redesign is not a priority: mobile converts as well as desktop.
 
 ## How to run it
 
@@ -54,6 +62,8 @@ _[fill in: 2-3 actions ranked by value, e.g. which step to test first and on whi
 
 - `traffic_source.medium` is the user's first-touch channel, not the session's.
 - The dataset is obfuscated and covers 3 months around Black Friday and Christmas, so seasonality inflates conversion.
+- The `(data deleted)` medium converts at 3.12 %; it is an artefact of the obfuscation, so I leave it out of the conclusions.
+- The product-page scenario assumes the extra carts convert at today's rate; in practice new carts usually convert a little worse.
 
 ---
 Lucía López Fuentes · [LinkedIn](https://linkedin.com/in/luciallf) · [Portfolio](https://luciallf.github.io)
